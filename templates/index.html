@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+        form { margin-bottom: 30px; background: #f9f9f9; padding: 20px; border-radius: 8px; }
+        input { display: block; margin: 10px 0; padding: 8px; width: 100%; box-sizing: border-box;}
+        button { padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; width: 100%; }
+        button:hover { background: #0056b3; }
+        
+        /* Estilos para mensajes */
+        .alert { padding: 15px; margin-bottom: 20px; border-radius: 4px; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <h1>Sistema de Usuarios</h1>
+
+    {% if error %}
+        <div class="alert error">
+            <strong>Error:</strong> {{ error }}
+        </div>
+    {% endif %}
+
+    {% if success %}
+        <div class="alert success">
+            <strong>Éxito:</strong> {{ success }}
+        </div>
+    {% endif %}
+
+    <h2>Registro de Usuarios</h2>
+    <form action="/register" method="post">
+        <label for="username">Usuario:</label>
+        <input type="text" id="username" name="username" required>
+        
+        <label for="password">Contraseña:</label>
+        <input type="password" id="password" name="password" required>
+        
+        <button type="submit">Registrar</button>
+    </form>
+
+    <hr>
+
+    <h2>Verificar / Login</h2>
+    <form action="/login" method="post">
+        <label for="loginUsername">Usuario:</label>
+        <input type="text" id="loginUsername" name="username" required>
+        
+        <label for="loginPassword">Contraseña:</label>
+        <input type="password" id="loginPassword" name="password" required>
+        
+        <button type="submit">Login</button>
+    </form>
+
+    
+</body>
+</html>
